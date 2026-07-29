@@ -29,4 +29,8 @@ public abstract class License {
     public void setActive(boolean active) {
         isActive = active;
     }
+    public License copy() {
+        // default implementation
+        return null;
+    }
 }

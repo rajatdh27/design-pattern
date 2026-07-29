@@ -87,4 +87,17 @@ public class DesktopLicense extends License {
         System.out.println("Company: "+ companyName);
         System.out.println("--------------------------");
     }
+
+    @Override
+    public DesktopLicense copy() {
+        return DesktopLicense.builder()
+                .licenseId(this.getLicenseId())
+                .durationInDays(this.getDurationInDays())
+                .ownerName(this.ownerName)
+                .companyName(this.companyName)
+                .email(this.email)
+                .supportLevel(this.supportLevel)
+                .autoRenew(this.autoRenew)
+                .build();
+    }
 }

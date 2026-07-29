@@ -1,7 +1,6 @@
 import logger.Logger;
 import factory.LicenseFactory;
-import model.License;
-import model.LicenseType;
+import model.*;
 
 public class Main {
     public static void main(String[] args){
@@ -25,6 +24,9 @@ public class Main {
         desktop.displayDetails();
         server.displayDetails();
         trial.displayDetails();
+
+        DesktopLicense desktopTwo = (DesktopLicense)desktop.copy();
+        desktopTwo.displayDetails();
 
         logger.warn("License Expiry in 7 days");
         logger.error("Unable to connect to DB");
