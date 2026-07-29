@@ -7,13 +7,15 @@ import java.time.format.DateTimeFormatter;
 public class Logger {
     // Stores the only instance of Logger
     private static Logger logger;
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     // Private Constructor prevents creating a new object directly
     private Logger(){
         System.out.println("Initialising Object");
     }
 
-    public static Logger getInstanceOf(){
+    public static Logger getInstance(){
         if(logger==null){
             logger = new Logger();
         }else{
@@ -23,9 +25,8 @@ public class Logger {
     }
 
     public void log(LogLevel level,String message){
-        String timestamp = LocalDateTime.now()
-                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-        System.out.println("[" + timestamp + "] ["+level+"]"+message);
+        String timestamp = LocalDateTime.now().format(FORMATTER);
+        System.out.println("[" + timestamp + "] ["+level+"] "+message);
     }
 
     public void info(String message){
