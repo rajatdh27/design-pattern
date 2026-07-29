@@ -1,12 +1,33 @@
 import logger.Logger;
+import factory.LicenseFactory;
+import model.License;
+import model.LicenseType;
 
 public class Main {
-    public static void main(String[] arg){
+    public static void main(String[] args){
         Logger logger = Logger.getInstance();
 
         logger.info("Application Started");
         logger.debug("Configuration Loading");
+        logger.info("License Creation Started");
+
+        License trial = LicenseFactory
+                .createLicense(LicenseType.TRIAL,"TRIAL123");
+        License desktop = LicenseFactory
+                .createLicense(LicenseType.DESKTOP,"DESK123");
+        License server = LicenseFactory
+                .createLicense(LicenseType.SERVER,"SERV123");
+
+        trial.activate();
+        desktop.activate();
+        server.activate();
+
+        desktop.displayDetails();
+        server.displayDetails();
+        trial.displayDetails();
+
         logger.warn("License Expiry in 7 days");
         logger.error("Unable to connect to DB");
+
     }
 }
