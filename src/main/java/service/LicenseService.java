@@ -1,5 +1,8 @@
 package service;
 import adapter.LicenseValidatorAdapter;
+import chain.ActivationHandler;
+import chain.NotificationHandler;
+import chain.ValidationHandler;
 import factory.LicenseFactory;
 import legacy.LegacyLicenseValidator;
 import logger.Logger;
@@ -15,28 +18,30 @@ public class LicenseService {
 
     private final Logger logger;
     private final LicenseValidator validator;
-    private final LicenseNotifier notifier;
+    private LicenseNotifier notifier;
 
     public LicenseService() {
         this.logger = Logger.getInstance();
         this.validator = new LicenseValidatorAdapter(
                 new LegacyLicenseValidator()
         );
-        this.notifier =new LicenseNotifier();
-        notifier.addObserver(new EmailNotificationObserver());
-        notifier.addObserver(new AuditLogObserver());
     }
     public License activateLicense(LicenseType type,String licenseId){
         License license = LicenseFactory
                 .createLicense(type,licenseId);
-        if (validator.validate(license)) {
-            license=new LoggingDecorator(license);
-            ActivationStrategy activationStrategy =ActivationStrategyFactory.getStrategy(type);
-            activationStrategy.activate(license);
-            notifier.notifyObservers(license);
-        }else {
-            logger.info("License not valid");
-        }
+        notifier =new LicenseNotifier();
+        notifier.addObserver(new EmailNotificationObserver());
+        notifier.addObserver(new AuditLogObserver());
+        ActivationStrategy activationStrategy =ActivationStrategyFactory.getStrategy(type);
+        ValidationHandler validationHandler = new ValidationHandler();
+        ActivationHandler activationHandler = new ActivationHandler(activationStrategy);
+        NotificationHandler notificationHandler = new NotificationHandler(notifier);
+
+        validationHandler.setNext(activationHandler);
+        activationHandler.setNext(notificationHandler);
+
+        validationHandler.handle(license);
+
         return license;
     }
 }
