@@ -7,6 +7,7 @@ import model.License;
 import model.LicenseType;
 import decorator.*;
 import validator.LicenseValidator;
+import strategy.*;
 
 public class LicenseService {
 
@@ -24,7 +25,8 @@ public class LicenseService {
                 .createLicense(type,licenseId);
         if (validator.validate(license)) {
             license=new LoggingDecorator(license);
-            license.activate();
+            ActivationStrategy activationStrategy =ActivationStrategyFactory.getStrategy(type);
+            activationStrategy.activate(license);
         }else {
             logger.info("License not valid");
         }
