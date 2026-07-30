@@ -5,6 +5,8 @@ import factory.LicenseFactory;
 import decorator.*;
 import model.*;
 import validator.LicenseValidator;
+import service.LicenseService;
+import proxy.*;
 
 public class Main {
     public static void main(String[] args){
@@ -14,28 +16,12 @@ public class Main {
         logger.debug("Configuration Loading");
         logger.info("License Creation Started");
 
-        License trial = LicenseFactory
-                .createLicense(LicenseType.TRIAL,"TRIAL123");
-        License desktop = LicenseFactory
-                .createLicense(LicenseType.DESKTOP,"DES123");
-        License server = LicenseFactory
-                .createLicense(LicenseType.SERVER,"SERV123");
-        DesktopLicense desktopTwo = (DesktopLicense)desktop.copy();
-        //desktopTwo.displayDetails();
-        desktop = new LoggingDecorator(desktop);
-        desktop.activate();
-        trial.activate();
-        server.activate();
+        LicenseService licenseService=new LicenseService();
+        License trial=licenseService.activateLicense(LicenseType.TRIAL,"TRIAL123");
+        License desktop =licenseService.activateLicense(LicenseType.DESKTOP,"DES123");
+        License server =licenseService.activateLicense(LicenseType.SERVER,"SERV123");
 
-        server.displayDetails();
-        trial.displayDetails();
-
-        LicenseValidator validator =
-                new LicenseValidatorAdapter(new LegacyLicenseValidator());
-
-        if (validator.validate(desktop)) {
-            desktop.activate();
-        }
+        logger.info("License Creation Completed");
 
         logger.warn("License Expiry in 7 days");
         logger.error("Unable to connect to DB");
