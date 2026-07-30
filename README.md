@@ -1,0 +1,13 @@
+|    **Category**    | **Design Pattern**          | **Simple Definition**                                                                             | **Real-World Example**                        |
+| :----------------: | --------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 🏗️ **Creational** | **Singleton**               | Ensures **only one instance** of a class exists and provides a global access point.               | Logger, Configuration Manager                 |
+| 🏗️ **Creational** | **Factory**                 | Creates objects **without exposing the object creation logic** to the client.                     | JDBC DriverManager, Spring Bean Factory       |
+| 🏗️ **Creational** | **Builder**                 | Constructs **complex objects step by step**.                                                      | Lombok `@Builder`, `StringBuilder`            |
+| 🏗️ **Creational** | **Prototype**               | Creates new objects by **copying an existing object**.                                            | `clone()`, Object Templates                   |
+|  🧩 **Structural** | **Adapter**                 | Allows **incompatible interfaces to work together**.                                              | JDBC Driver Adapter, Legacy API Integration   |
+|  🧩 **Structural** | **Decorator**               | **Adds new behavior** to an object dynamically without modifying its class.                       | Java I/O Streams, Spring AOP                  |
+|  🧩 **Structural** | **Proxy**                   | Controls **access to another object** by acting as its representative.                            | Hibernate Lazy Loading, Security Proxy        |
+|  🧩 **Structural** | **Facade**                  | Provides a **simple interface** to a complex subsystem.                                           | `JdbcTemplate`, `RestTemplate`                |
+|  🔄 **Behavioral** | **Strategy**                | Defines a family of algorithms and lets you **switch between them at runtime**.                   | Payment Methods, Sorting Algorithms           |
+|  🔄 **Behavioral** | **Observer**                | Creates a **one-to-many relationship** where observers are automatically notified of changes.     | Spring Events, Event Listeners                |
+|  🔄 **Behavioral** | **Chain of Responsibility** | Passes a request through a **chain of handlers**, where each handler processes it or forwards it. | Spring Security Filter Chain, Servlet Filters |
