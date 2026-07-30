@@ -1,7 +1,10 @@
+import adapter.LicenseValidatorAdapter;
+import legacy.LegacyLicenseValidator;
 import logger.Logger;
 import factory.LicenseFactory;
 import decorator.*;
 import model.*;
+import validator.LicenseValidator;
 
 public class Main {
     public static void main(String[] args){
@@ -14,10 +17,11 @@ public class Main {
         License trial = LicenseFactory
                 .createLicense(LicenseType.TRIAL,"TRIAL123");
         License desktop = LicenseFactory
-                .createLicense(LicenseType.DESKTOP,"DESK123");
+                .createLicense(LicenseType.DESKTOP,"DES123");
         License server = LicenseFactory
                 .createLicense(LicenseType.SERVER,"SERV123");
-
+        DesktopLicense desktopTwo = (DesktopLicense)desktop.copy();
+        //desktopTwo.displayDetails();
         desktop = new LoggingDecorator(desktop);
         desktop.activate();
         trial.activate();
@@ -26,8 +30,12 @@ public class Main {
         server.displayDetails();
         trial.displayDetails();
 
-        DesktopLicense desktopTwo = (DesktopLicense)desktop.copy();
-        //desktopTwo.displayDetails();
+        LicenseValidator validator =
+                new LicenseValidatorAdapter(new LegacyLicenseValidator());
+
+        if (validator.validate(desktop)) {
+            desktop.activate();
+        }
 
         logger.warn("License Expiry in 7 days");
         logger.error("Unable to connect to DB");
