@@ -1,5 +1,6 @@
 import logger.Logger;
 import factory.LicenseFactory;
+import decorator.*;
 import model.*;
 
 public class Main {
@@ -17,16 +18,16 @@ public class Main {
         License server = LicenseFactory
                 .createLicense(LicenseType.SERVER,"SERV123");
 
-        trial.activate();
+        desktop = new LoggingDecorator(desktop);
         desktop.activate();
+        trial.activate();
         server.activate();
 
-        desktop.displayDetails();
         server.displayDetails();
         trial.displayDetails();
 
         DesktopLicense desktopTwo = (DesktopLicense)desktop.copy();
-        desktopTwo.displayDetails();
+        //desktopTwo.displayDetails();
 
         logger.warn("License Expiry in 7 days");
         logger.error("Unable to connect to DB");
